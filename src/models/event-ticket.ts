@@ -30,6 +30,10 @@ export interface IEventTicket extends Document {
   withdrawableRatioBps?: number | null;
   cancelLedger?: number | null;
   organizerWithdrawn?: boolean;
+  postponementStatus?: 'none' | 'open' | 'finalized';
+  refundChoiceDeadlineLedger?: number | null;
+  refundChoiceDeadlineAt?: Date | null;
+  rescheduledStartsAt?: Date | null;
   imageUrl: string; // image representing the event (Cloudinary URL)
   cloudinary_public_id?: string; // Cloudinary public ID for invalidation/destroy (required for new tickets)
   tags: string[]; // tags for better searchability
@@ -93,6 +97,14 @@ const eventTicketSchema = new Schema<IEventTicket>(
     withdrawableRatioBps: { type: Number, default: null },
     cancelLedger: { type: Number, default: null },
     organizerWithdrawn: { type: Boolean, default: false },
+    postponementStatus: {
+      type: String,
+      enum: ['none', 'open', 'finalized'],
+      default: 'none',
+    },
+    refundChoiceDeadlineLedger: { type: Number, default: null },
+    refundChoiceDeadlineAt: { type: Date, default: null },
+    rescheduledStartsAt: { type: Date, default: null },
     imageUrl: { type: String, required: true },
     cloudinary_public_id: { type: String, required: false },
     tags: [{ type: String }],
