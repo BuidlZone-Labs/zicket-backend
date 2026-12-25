@@ -19,6 +19,7 @@ import privacyComplianceRoutes from './routes/privacy-compliance.route';
 import accountRoutes from './routes/account.route';
 import verifyAttendRoutes from './routes/verify-attend.route';
 import developerRoutes from './routes/developer.route';
+import organizerFinanceRoutes from './routes/organizer-finance.route';
 import healthRoutes from './routes/health.route';
 import swaggerSpec from './config/swagger';
 import { globalErrorHandler } from './middlewares/errorHandler';
@@ -70,6 +71,7 @@ app.use('/events', verifyAttendRoutes);
 // BR-09 / Section 12 — public developer infrastructure API.
 // Auth is per-request via X-Zicket-API-Key (developerAuthGuard), not JWT.
 app.use('/api/v1/developer', developerRoutes);
+app.use('/api/v1/organizer/events', organizerFinanceRoutes);
 
 app.use(protectedRoute);
 
